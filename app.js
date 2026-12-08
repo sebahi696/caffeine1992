@@ -251,13 +251,10 @@
   /* ---------- timeline ---------- */
   const T = C.timeline;
   $("#timeline").innerHTML = [
-    ["Month 1 · Week 1", "Kick-off", "Logo, colours, photos, menu and rewards rules agreed. Domain and business emails set up."],
-    ["Month 1 · Week 2", "Loyalty live at the counter", "Cashier screen on your tablet, customers earn points by phone number from day one."],
-    ["Month 1 · Week 3", "Website, menu and rewards page live", "Google sign-in + WhatsApp linking, QR menu on tables, owner dashboard, Google Business Profile optimized."],
-    ["Month 1 · Week 4", "Staff attendance live", "Your team set up in my attendance system: phone check-in, shifts, monthly hours and payroll report. (Partner plan)"],
-    ["Month 2", "International coffee shop live", "Products, card payments, shipping rates by country. (Partner plan)"],
-    ["Every month after", "Grow", "Menu updates, SEO/GEO work, campaigns to bring regulars back, new features, and a monthly report. (Partner plan)"]
-  ].map(([w, b, p]) => `<div class="tl"><span class="when">${w}</span><br><b>${b}</b><p>${p}</p></div>`).join("");
+    ["Month 1", "Launch the core", ["Kick-off: your logo, photos, colours, menu and rewards rules", "Your website design, made in Caffeine 1992's look, approved by you before it's built", "Phone-number loyalty live at the counter", "Website, QR menu, rewards page and owner dashboard live", "Google sign-in + WhatsApp linking", "Domain, business emails, Google Business Profile", "Staff attendance live (Partner plan)"]],
+    ["Month 2", "New revenue", ["International coffee shop live: products, card payments, shipping by country", "First monthly report (Partner plan)"]],
+    ["Every month after", "Grow together", ["Menu and price updates", "SEO + GEO work so you're found on Google and AI search", "Campaigns that bring regulars back", "New features and a monthly report (Partner plan)"]]
+  ].map(([w, b, items]) => `<div class="pillar"><span class="when">${w}</span><h3>${b}</h3><ul class="ticks">${items.map(i => `<li>${i}</li>`).join("")}</ul></div>`).join("");
 
   /* ---------- proposal ---------- */
   function renderProposal() {
@@ -323,7 +320,7 @@
     const T = C.timeline;
     const terms = [
       ["Scope", `<p><b>Option A</b> covers everything listed in its card. <b>Option B</b> covers the website (up to 5 pages), the menu, the phone-number loyalty system with Google + WhatsApp linking, the owner dashboard and the customer rewards page. Anything not listed is quoted separately before any work starts.</p>`],
-      ["Timeline", `<ul><li>Loyalty live in ~${T.loyaltyLiveWeeks} weeks, full website in ~${T.websiteLiveWeeks} weeks from receiving content (logo, photos, menu, prices).</li><li>Option A only: staff attendance live by the end of month 1, international shop live in month 2.</li><li>Delays in receiving content move the dates by the same amount.</li></ul>`],
+      ["Timeline", `<ul><li>Month 1: loyalty, website, menu and dashboard live, counted from receiving your content (logo, photos, menu, prices).</li><li>Option A only: staff attendance in month 1, international shop in month 2.</li><li>Delays in receiving content move the dates by the same amount.</li></ul>`],
       ["Payment schedule", `<ul><li><b>Option A:</b> ${money(P.retainerMonthly)} paid monthly in advance, starting on the kick-off date. No setup fee.</li><li><b>Option B:</b> 50% (${money(P.oneTimePrice / 2)}) to start, 50% (${money(P.oneTimePrice / 2)}) at launch, before handover.</li><li>Payment in USD, cash or bank transfer / Whish / OMT.</li></ul>`],
       ["Minimum term & cancellation (Option A)", `<ul><li>${P.retainerMinMonths}-month minimum, because the ${money(P.retainerSetupWaivedValue)} build is included at no setup cost.</li><li>After that, month to month. Cancel any time with 30 days' notice.</li><li>Cancelling before the minimum: either pay the remaining months, or pay the balance of the build value (${money(P.retainerSetupWaivedValue)} minus 1/${P.retainerMinMonths} for each month already paid) and take over the system.</li></ul>`],
       ["Ownership", `<ul><li>You always own your <b>customer data, domain, brand, content and Google Business Profile</b>, under either option.</li><li><b>Option B:</b> full code and accounts handed over on final payment.</li><li><b>Option A:</b> the system is licensed to you while the retainer is active. After the minimum term, if you leave, you get a full export of your data, and the code can be bought out for ${money(Math.round(P.retainerSetupWaivedValue / 2))}.</li></ul>`],
@@ -335,7 +332,7 @@
       `<p class="tiny muted" style="grid-column:1/-1">Prices in USD. Proposal valid for ${C.proposalValidDays} days. Prototype data is fictional.</p>`;
     const wa = C.partner.whatsapp;
     const msg = c => encodeURIComponent(`Hi ${C.partner.name}, I went through the Caffeine 1992 proposal. I'd like to go with Option ${c}.`);
-    $("#finalCta").innerHTML = `<h3>Ready when you are</h3><p>Pick an option and we start this week. Loyalty can be running at your counter in about ${T.loyaltyLiveWeeks} weeks.</p>
+    $("#finalCta").innerHTML = `<h3>Ready when you are</h3><p>Pick an option and we start this week. Loyalty can be running at your counter within the first month.</p>
       <div class="cta-row">${wa ? `<a class="btn primary big" href="https://wa.me/${wa}?text=${msg("A")}" target="_blank" rel="noopener">Go with Option A on WhatsApp</a><a class="btn ghost" href="https://wa.me/${wa}?text=${msg("B")}" target="_blank" rel="noopener">Go with Option B</a>` : `<span class="btn primary big">Reply to ${esc(C.partner.name)} with "A" or "B"</span>`}</div>
       ${C.partner.email ? `<p class="small">${esc(C.partner.email)}</p>` : ""}`;
   }
