@@ -145,7 +145,7 @@
     save(); lastPhone = d; $("#vPhone").value = d;
     $("#suStep2").hidden = true; $("#suStep3").hidden = false;
     $("#suMsg").textContent = existed ? `Welcome back, ${name.split(" ")[0]}!` : `Welcome, ${name.split(" ")[0]}!`;
-    $("#suSub").innerHTML = existed ? `We found <b>${c.visits} visits</b> and <b>${c.points} points</b> already earned on ${fmt(d)}. They're now linked to your Google account.` : `Your account is ready, with a <b>50-point welcome bonus</b>. Every time the cashier uses ${fmt(d)}, points land here.`;
+    $("#suSub").innerHTML = existed ? `We found <b>${c.visits} visit${c.visits===1?"":"s"}</b> and <b>${c.points} points</b> already earned on ${fmt(d)}. They're now linked to your Google account.` : `Your account is ready, with a <b>50-point welcome bonus</b>. Every time the cashier uses ${fmt(d)}, points land here.`;
   };
 
   /* ---------- customer view ---------- */

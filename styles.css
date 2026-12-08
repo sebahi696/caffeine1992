@@ -309,3 +309,4 @@ a.btn{text-decoration:none;display:inline-block}
 .note{background:var(--foam);border:1px solid var(--line);border-radius:14px;padding:12px 16px;font-size:.93rem;max-width:62ch;margin:0 auto}
 .proto-tag{position:fixed;top:66px;right:12px;z-index:15;background:rgba(42,26,18,.85);color:var(--crema);font-size:.7rem;font-weight:600;padding:4px 10px;border-radius:99px;pointer-events:none}
 @media(max-width:560px){.proto-tag{font-size:.62rem;top:64px;right:8px}}
+@media(max-width:700px){.proto-tag{display:none}}
