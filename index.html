@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Caffeine 1992 × Sebahi — Digital Partner Proposal</title>
+<meta name="description" content="An interactive walkthrough of the Caffeine 1992 website, phone-number loyalty program, owner dashboard, staff attendance, SEO/GEO and international coffee shop — with the proposal at the end.">
+<meta name="theme-color" content="#2a1a12">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700;9..144,800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
+</head>
+<body>
+
+<header class="topbar">
+  <button class="brand" data-go="0" aria-label="Back to start">
+    <span class="logo">C<small>1992</small></span>
+    <span class="brand-text"><b>Caffeine 1992</b><i>× Sebahi</i></span>
+  </button>
+  <div class="top-actions">
+    <button class="chip ghost" id="menuBtn" aria-label="All steps">☰ Steps</button>
+    <button class="chip" data-go="last">Proposal →</button>
+  </div>
+  <div class="progress"><span id="progressBar"></span></div>
+</header>
+
+<nav class="drawer" id="drawer" aria-label="All steps">
+  <div class="drawer-inner">
+    <h3>The tour</h3>
+    <ol id="stepList"></ol>
+    <button class="link small" id="resetDemo">↺ Reset demo data</button>
+  </div>
+</nav>
+
+<main id="deck">
+
+<!-- 0 INTRO -->
+<section class="slide hero" data-title="Welcome">
+  <div class="wrap center">
+    <p class="eyebrow">A proposal for Caffeine 1992</p>
+    <h1>Your customers already come back.<br><em>Now they'll be rewarded for it.</em></h1>
+    <p class="lead">Hi, I'm <b data-cfg="partner.name">Sebahi</b>. I'd like to be your <b>digital partner</b>: I build, run and keep improving everything Caffeine 1992 needs online, so you can focus on the coffee.</p>
+    <p class="lead muted">This page is a working prototype. Click through it like a presentation. Every demo is live, so try it. At the end you'll find two options to choose from.</p>
+    <div class="cta-row">
+      <button class="btn primary big" data-next>Start the tour →</button>
+      <button class="btn ghost" data-go="last">Skip to the proposal</button>
+    </div>
+    <div class="pill-row" id="pillRow"></div>
+  </div>
+</section>
+
+<!-- 1 THE PLAN -->
+<section class="slide" data-title="The plan">
+  <div class="wrap">
+    <p class="eyebrow">Step 1 · The big picture</p>
+    <h2>One system, built around your counter</h2>
+    <p class="lead">Your main goal is loyalty. Everything else is built around it, so the same customer data powers your website, your rewards, your marketing and a new online revenue stream.</p>
+    <div class="grid cards-4">
+      <div class="card"><span class="ic">📱</span><h4>Phone-number loyalty</h4><p>Cashier types the number. That's it. No app, no signup, no customer phone needed.</p></div>
+      <div class="card"><span class="ic">🌐</span><h4>Website + menu</h4><p>Fast mobile site, live menu you can update anytime, customer rewards page.</p></div>
+      <div class="card"><span class="ic">📊</span><h4>Owner dashboard</h4><p>Who your best customers are, what's redeemed, how often people return.</p></div>
+      <div class="card"><span class="ic">🕒</span><h4>Staff attendance</h4><p>Clock in/out with a PIN on the shop tablet. Monthly hours report.</p></div>
+      <div class="card"><span class="ic">🔎</span><h4>SEO + GEO</h4><p>Show up on Google Maps and in AI answers like ChatGPT and Gemini.</p></div>
+      <div class="card"><span class="ic">✈️</span><h4>Coffee shipping shop</h4><p>Sell your beans to Lebanese abroad. A new revenue stream.</p></div>
+      <div class="card"><span class="ic">🛠️</span><h4>Hosting, domain, emails</h4><p>Handled. Secure, backed up, always on.</p></div>
+      <div class="card"><span class="ic">📈</span><h4>Monthly reports</h4><p>A short report every month with numbers and next steps.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 2 CASHIER -->
+<section class="slide" data-title="Loyalty at the counter">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Step 2 · Loyalty at the counter</p>
+      <h2>The customer just says their number</h2>
+      <p class="lead">No signup. No app download. The customer doesn't even take out their phone. The cashier types the number and the amount, and points land on that number instantly.</p>
+      <ul class="ticks">
+        <li>A new number creates a customer automatically</li>
+        <li>Works on any tablet, phone or laptop at the counter</li>
+        <li>Optional: customer gets a WhatsApp/SMS "you earned 45 points" message</li>
+        <li>Redeem rewards at the same screen</li>
+      </ul>
+      <p class="hint">👉 Try it: enter any number, add an amount, tap <b>Add points</b>. Use the same number twice and watch it add up.</p>
+    </div>
+    <div class="device tablet">
+      <div class="device-bar"><span>Cashier · Caffeine 1992</span><span class="dot"></span></div>
+      <div class="device-body" id="cashier">
+        <label>Customer phone number</label>
+        <div class="phone-input"><span>+961</span><input id="cPhone" inputmode="tel" placeholder="70 123 456" autocomplete="off"></div>
+        <div id="cCustomer" class="cust-box muted">Enter a number to look up the customer</div>
+        <label>Order total ($)</label>
+        <div class="amount-row">
+          <input id="cAmount" inputmode="decimal" placeholder="0.00">
+          <button class="chip" data-amt="3.5">Espresso 3.5</button>
+          <button class="chip" data-amt="5">Latte 5</button>
+          <button class="chip" data-amt="12">Beans 12</button>
+        </div>
+        <button class="btn primary block" id="cAdd">Add points</button>
+        <div id="cRewards" class="rewards-mini"></div>
+        <div id="cToast" class="toast" role="status"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 3 GOOGLE + WHATSAPP MERGE -->
+<section class="slide" data-title="Optional sign-in">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Step 3 · Optional sign-in, automatic merge</p>
+      <h2>Customers who want more can sign in. Their points are already waiting.</h2>
+      <p class="lead">Some customers like to check their points. They tap <b>Sign in with Google</b> and add their WhatsApp number. Because the cashier already created them by number, the account <b>merges automatically</b> with every point they've earned.</p>
+      <ol class="steps-mini">
+        <li><b>Visit 1–5:</b> earns points by number only</li>
+        <li><b>One day:</b> signs in with Google + WhatsApp number</li>
+        <li><b>Instantly:</b> sees all past points, history and rewards</li>
+      </ol>
+      <p class="hint">👉 Try it: use a number you added on the previous step (or <b>70 111 222</b>, a demo customer).</p>
+    </div>
+    <div class="device phone">
+      <div class="notch"></div>
+      <div class="device-body" id="signup">
+        <div class="app-head"><span class="logo sm">C<small>1992</small></span><b>Caffeine Rewards</b></div>
+        <div id="suStep1">
+          <p class="center muted">Check your points anytime</p>
+          <button class="btn google block" id="gBtn"><span class="g">G</span> Sign in with Google</button>
+          <p class="tiny center muted">Demo only — no real Google account is used</p>
+        </div>
+        <div id="suStep2" hidden>
+          <div class="g-user"><span class="avatar" id="gAvatar">M</span><div><b id="gName">Maya Haddad</b><br><span class="tiny muted" id="gEmail">maya.haddad@gmail.com</span></div></div>
+          <label>Your name</label>
+          <input id="suName" value="Maya Haddad">
+          <label>Your WhatsApp number</label>
+          <div class="phone-input"><span>+961</span><input id="suPhone" inputmode="tel" placeholder="70 111 222"></div>
+          <button class="btn primary block" id="suGo">Connect my points</button>
+        </div>
+        <div id="suStep3" hidden>
+          <div class="merge-anim"><span>📱</span><span class="arrow">⇄</span><span>G</span></div>
+          <h3 class="center" id="suMsg">Welcome back!</h3>
+          <p class="center" id="suSub"></p>
+          <button class="btn ghost block" data-next>See my rewards card →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 4 CUSTOMER VIEW -->
+<section class="slide" data-title="Customer rewards page">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Step 4 · The customer's view</p>
+      <h2>A rewards card in their pocket, without an app</h2>
+      <p class="lead">A simple page on your website. Customers see their points, how close they are to the next free drink, and their history. Add it to the home screen and it behaves like an app.</p>
+      <ul class="ticks">
+        <li>Progress bar to the next reward drives repeat visits</li>
+        <li>Birthday bonus, double-points days, seasonal offers</li>
+        <li>Works in Arabic and English</li>
+      </ul>
+      <label class="inline-label">Look up a number:</label>
+      <div class="phone-input narrow"><span>+961</span><input id="vPhone" inputmode="tel" placeholder="70 111 222"></div>
+    </div>
+    <div class="device phone">
+      <div class="notch"></div>
+      <div class="device-body" id="custView"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 OWNER DASHBOARD -->
+<section class="slide wide" data-title="Owner dashboard">
+  <div class="wrap">
+    <p class="eyebrow">Step 5 · Your dashboard</p>
+    <h2>Know your regulars by name</h2>
+    <p class="lead">Everything the cashier enters shows up here, live. See who comes most, who hasn't been back in a while, and change your rewards whenever you want.</p>
+    <div class="dash" id="dash">
+      <div class="kpis" id="kpis"></div>
+      <div class="dash-grid">
+        <div class="panel">
+          <div class="panel-head"><h4>Customers</h4><input id="dSearch" placeholder="Search name or number"></div>
+          <div class="table-wrap"><table id="dTable"><thead><tr><th>Customer</th><th>Visits</th><th>Spent</th><th>Points</th><th>Last visit</th><th></th></tr></thead><tbody></tbody></table></div>
+        </div>
+        <div class="panel">
+          <h4>Visits this week</h4>
+          <div class="bars" id="bars"></div>
+          <h4 class="mt">Rewards</h4>
+          <div id="rewardEdit"></div>
+          <h4 class="mt">Win back</h4>
+          <p class="small muted" id="winback"></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 MENU -->
+<section class="slide" data-title="Live menu">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Step 6 · Live menu</p>
+      <h2>Change a price in 10 seconds</h2>
+      <p class="lead">Your menu lives on the website and on a QR code at every table. Prices, new items, sold-out drinks: updated instantly, no reprinting. On the partner plan, I do the updates for you. Just send me a WhatsApp.</p>
+      <label class="switch"><input type="checkbox" id="menuEdit"> <span>Owner edit mode</span></label>
+      <p class="hint">👉 Turn on edit mode and change a price or mark something sold out.</p>
+    </div>
+    <div class="device phone">
+      <div class="notch"></div>
+      <div class="device-body" id="menuView"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 ATTENDANCE -->
+<section class="slide" data-title="Staff attendance">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Step 7 · Staff attendance</p>
+      <h2>No more paper sign-in sheets</h2>
+      <p class="lead">Staff clock in and out on the shop tablet with a personal PIN (or by scanning a QR). You see who's on shift right now and get monthly hours for payroll.</p>
+      <ul class="ticks">
+        <li>Late arrivals flagged automatically</li>
+        <li>Monthly hours export for salaries</li>
+        <li>Works for multiple branches later</li>
+      </ul>
+      <p class="hint">👉 Demo PINs: Rami <b>1111</b>, Lea <b>2222</b>, Karim <b>3333</b></p>
+    </div>
+    <div class="device tablet">
+      <div class="device-bar"><span>Staff clock · Caffeine 1992</span><span id="clock"></span></div>
+      <div class="device-body" id="att">
+        <div class="pin-display" id="pinDisp">• • • •</div>
+        <div class="keypad" id="keypad"></div>
+        <div id="attToast" class="toast" role="status"></div>
+        <h4 class="mt">On shift now</h4>
+        <div id="onShift" class="shift-list"></div>
+        <h4 class="mt">Today's log</h4>
+        <div id="attLog" class="att-log"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 8 SEO GEO -->
+<section class="slide" data-title="SEO & GEO">
+  <div class="wrap">
+    <p class="eyebrow">Step 8 · Be found: SEO + GEO</p>
+    <h2>When someone searches "best coffee near me", it should be you</h2>
+    <p class="lead"><b>SEO</b> gets you on Google Search and Google Maps. <b>GEO</b> (Generative Engine Optimization) gets you mentioned when people ask ChatGPT, Gemini or Google's AI answers where to get coffee. More and more people search that way.</p>
+    <div class="split even">
+      <div class="mock-search">
+        <div class="ms-bar">🔎 best specialty coffee near me</div>
+        <div class="ms-map">
+          <div class="ms-pin p1">📍</div><div class="ms-pin p2">📍</div><div class="ms-pin p3 you">☕</div>
+        </div>
+        <div class="ms-result you">
+          <b>Caffeine 1992</b> <span class="stars">★★★★★ 4.8</span> <span class="muted">(320)</span><br>
+          <span class="small muted">Coffee shop · Open · Closes 11 PM</span><br>
+          <span class="small">"Best flat white in town, and they remember you."</span>
+          <div class="ms-actions"><span>Directions</span><span>Call</span><span>Menu</span><span>Order beans</span></div>
+        </div>
+      </div>
+      <div class="mock-ai">
+        <div class="ai-q">Where can I get good coffee and buy beans to ship abroad?</div>
+        <div class="ai-a"><span class="spark">✦</span> A popular choice is <b>Caffeine 1992</b>, a coffee shop running since 1992. It's known for its espresso and offers a loyalty program where you collect points with just your phone number. They also ship roasted beans internationally through their online shop.</div>
+        <p class="tiny muted">Illustration of an AI search answer</p>
+      </div>
+    </div>
+    <div class="grid cards-3 mt">
+      <div class="card"><h4>Google Business Profile</h4><p>Fully set up and optimized: photos, hours, menu link, posts, and replying to reviews.</p></div>
+      <div class="card"><h4>Website SEO</h4><p>Fast pages, proper titles, structured data (menu, hours, location) so Google understands you.</p></div>
+      <div class="card"><h4>AI visibility (GEO)</h4><p>Clear, consistent info across the web and an FAQ that AI assistants can quote.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- 9 SHIPPING SHOP -->
+<section class="slide" data-title="International coffee shop">
+  <div class="wrap split">
+    <div>
+      <p class="eyebrow">Step 9 · New revenue stream</p>
+      <h2>Ship Caffeine 1992 to Lebanese abroad</h2>
+      <p class="lead">Millions of Lebanese live abroad and miss home coffee. An online shop lets them order your beans and blends to Dubai, Paris, Montreal or Sydney. Your shop earns while it's closed.</p>
+      <ul class="ticks">
+        <li>Online card payments in USD</li>
+        <li>Shipping rates by country, via a courier partner</li>
+        <li>Buyers earn loyalty points too (great gifts for family)</li>
+      </ul>
+      <p class="hint">👉 Add a few bags and pick a country.</p>
+    </div>
+    <div class="device phone">
+      <div class="notch"></div>
+      <div class="device-body" id="shop"></div>
+    </div>
+  </div>
+</section>
+
+<!-- 10 ROADMAP -->
+<section class="slide" data-title="Timeline">
+  <div class="wrap">
+    <p class="eyebrow">Step 10 · How we roll it out</p>
+    <h2>Loyalty first, because that's what matters most to you</h2>
+    <div class="timeline" id="timeline"></div>
+    <div class="cta-row mt">
+      <button class="btn primary big" data-next>See the proposal →</button>
+    </div>
+  </div>
+</section>
+
+<!-- 11 PROPOSAL -->
+<section class="slide wide proposal" data-title="Proposal">
+  <div class="wrap">
+    <p class="eyebrow">The proposal</p>
+    <h2>Two ways to work together. You choose.</h2>
+    <div class="options" id="options"></div>
+    <div class="compare-wrap">
+      <h3>Side by side</h3>
+      <div class="table-wrap"><table class="compare" id="compare"></table></div>
+    </div>
+    <div class="terms" id="terms"></div>
+    <div class="final-cta" id="finalCta"></div>
+  </div>
+</section>
+
+</main>
+
+<footer class="pager">
+  <button class="btn ghost" id="prevBtn">← Back</button>
+  <span id="pageNum"></span>
+  <button class="btn primary" id="nextBtn">Next →</button>
+</footer>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
