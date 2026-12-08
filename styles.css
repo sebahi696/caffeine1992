@@ -310,3 +310,24 @@ a.btn{text-decoration:none;display:inline-block}
 .proto-tag{position:fixed;top:66px;right:12px;z-index:15;background:rgba(42,26,18,.85);color:var(--crema);font-size:.7rem;font-weight:600;padding:4px 10px;border-radius:99px;pointer-events:none}
 @media(max-width:560px){.proto-tag{font-size:.62rem;top:64px;right:8px}}
 @media(max-width:700px){.proto-tag{display:none}}
+.rw-edit input.name{min-width:0}
+.rw-edit input[type=number]{width:62px;flex:none}
+.panel-head input{max-width:100%;flex:1 1 160px}
+@media(max-width:400px){
+  .brand-text b{font-size:.95rem}
+  .top-actions{gap:6px}.top-actions .chip{padding:6px 10px;font-size:.78rem}
+  .pager .btn{padding:9px 12px;font-size:.9rem}
+  .kpi b{font-size:1.4rem}
+  .device{border-radius:24px;padding:8px}
+  .device.phone .device-body{padding:34px 12px 14px}
+  h2{font-size:1.45rem}
+}
+.chip,.brand-text b{white-space:nowrap}
+.kpis{grid-template-columns:repeat(auto-fit,minmax(120px,1fr))}
+@media(max-width:400px){
+  .topbar{padding:0 10px}
+  .brand{gap:7px}.logo{width:34px;height:34px;font-size:.95rem}
+  .brand-text b{font-size:.88rem}
+  .dash{padding:10px}.kpi{padding:10px}
+}
+@media(max-width:340px){.brand-text{display:none}}
