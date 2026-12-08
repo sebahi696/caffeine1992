@@ -5,7 +5,10 @@
   --r:18px; --shadow:0 10px 30px -12px rgba(42,26,18,.35);
   --serif:"Fraunces",Georgia,serif; --sans:"Inter",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
 }
+html{color-scheme:light}
 *{box-sizing:border-box}
+button,input,select,textarea{color:var(--ink);-webkit-text-fill-color:currentColor}
+button{background-color:transparent}
 html,body{margin:0;height:100%}
 body{font-family:var(--sans);color:var(--ink);background:var(--milk);-webkit-font-smoothing:antialiased;overflow:hidden}
 button{font:inherit;cursor:pointer}
@@ -267,3 +270,29 @@ select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);b
   .device-body{padding:14px}
 }
 @media print{body{overflow:visible}#deck{position:static}.slide{position:static;opacity:1;visibility:visible;transform:none;page-break-after:always}.topbar,.pager,.drawer{display:none}}
+
+/* force readable colours on phones in dark mode */
+.menu-tabs button{color:var(--roast)!important;background:#fff!important}
+.menu-tabs button.on{color:var(--crema)!important;background:var(--espresso)!important}
+.m-item .so,td button,.qty button,.keypad button{color:var(--roast)!important;background:#fff!important}
+.chip{color:var(--roast)!important}
+.btn.primary{color:var(--crema)!important}
+.reward-row button{color:#fff!important}
+.opt.best .pick{color:var(--espresso)!important}
+.m-item input,.rw-edit input,select{color:var(--ink)!important;background:#fff!important}
+
+/* attendance preview */
+.emp-box{background:#f6efe4;border-radius:14px;padding:14px;text-align:center}
+.pill-ok{display:inline-block;margin-top:8px;padding:4px 10px;border-radius:99px;background:#fff;border:1px solid var(--line);font-size:.8rem;color:var(--muted)}
+.pill-ok.on{color:var(--green);border-color:var(--green);background:#eef7ef}
+.att-checks{display:flex;gap:6px;justify-content:center;flex-wrap:wrap;margin:12px 0 4px}
+.att-checks span{font-size:.75rem;background:#eef7ef;color:var(--green);border-radius:99px;padding:4px 10px;font-weight:600}
+.btn.att-in{background:var(--green)!important;color:#fff!important}
+.btn.att-out{background:var(--caramel)!important;color:var(--espresso)!important}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.att-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.att-stats div{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px;text-align:center}
+.att-stats b{display:block;font-family:var(--serif);font-size:1.3rem;color:var(--roast)}
+.att-stats span{font-size:.72rem;color:var(--muted)}
+a.btn{text-decoration:none;display:inline-block}
+.split>*{min-width:0}.slide{overflow-x:hidden}

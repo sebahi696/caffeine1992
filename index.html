@@ -62,7 +62,7 @@
       <div class="card"><span class="ic">📱</span><h4>Phone-number loyalty</h4><p>Cashier types the number. That's it. No app, no signup, no customer phone needed.</p></div>
       <div class="card"><span class="ic">🌐</span><h4>Website + menu</h4><p>Fast mobile site, live menu you can update anytime, customer rewards page.</p></div>
       <div class="card"><span class="ic">📊</span><h4>Owner dashboard</h4><p>Who your best customers are, what's redeemed, how often people return.</p></div>
-      <div class="card"><span class="ic">🕒</span><h4>Staff attendance</h4><p>Clock in/out with a PIN on the shop tablet. Monthly hours report.</p></div>
+      <div class="card"><span class="ic">🕒</span><h4>Staff attendance</h4><p>My attendance system: staff check in from their phone, you get hours and payroll.</p></div>
       <div class="card"><span class="ic">🔎</span><h4>SEO + GEO</h4><p>Show up on Google Maps and in AI answers like ChatGPT and Gemini.</p></div>
       <div class="card"><span class="ic">✈️</span><h4>Coffee shipping shop</h4><p>Sell your beans to Lebanese abroad. A new revenue stream.</p></div>
       <div class="card"><span class="ic">🛠️</span><h4>Hosting, domain, emails</h4><p>Handled. Secure, backed up, always on.</p></div>
@@ -218,26 +218,33 @@
 <section class="slide" data-title="Staff attendance">
   <div class="wrap split">
     <div>
-      <p class="eyebrow">Step 7 · Staff attendance</p>
-      <h2>No more paper sign-in sheets</h2>
-      <p class="lead">Staff clock in and out on the shop tablet with a personal PIN (or by scanning a QR). You see who's on shift right now and get monthly hours for payroll.</p>
+      <p class="eyebrow">Step 7 · Staff attendance &amp; HR</p>
+      <h2>My own attendance system, already running in Lebanese businesses</h2>
+      <p class="lead">This isn't a mock-up. It's a system I built and run every day for restaurants and shops. Caffeine 1992 gets its own private account in it.</p>
       <ul class="ticks">
-        <li>Late arrivals flagged automatically</li>
-        <li>Monthly hours export for salaries</li>
-        <li>Works for multiple branches later</li>
+        <li>Each employee checks in from their own phone with a personal link, or by scanning the shop QR</li>
+        <li>Phone binding and location checks, so nobody checks in for a friend</li>
+        <li>Shifts and schedules, with late arrivals flagged automatically</li>
+        <li>Shift reminders sent to staff phones</li>
+        <li>Vacations, loans and advances tracked</li>
+        <li>Monthly hours and salary report, ready for payroll</li>
+        <li>Send each employee their link or report on WhatsApp in one tap</li>
       </ul>
-      <p class="hint">👉 Demo PINs: Rami <b>1111</b>, Lea <b>2222</b>, Karim <b>3333</b></p>
+      <div class="cta-row" style="justify-content:flex-start">
+        <a class="btn primary" href="https://sebahi.services/attendance/" target="_blank" rel="noopener">Open the live system →</a>
+      </div>
     </div>
-    <div class="device tablet">
-      <div class="device-bar"><span>Staff clock · Caffeine 1992</span><span id="clock"></span></div>
-      <div class="device-body" id="att">
-        <div class="pin-display" id="pinDisp">• • • •</div>
-        <div class="keypad" id="keypad"></div>
-        <div id="attToast" class="toast" role="status"></div>
-        <h4 class="mt">On shift now</h4>
-        <div id="onShift" class="shift-list"></div>
-        <h4 class="mt">Today's log</h4>
-        <div id="attLog" class="att-log"></div>
+    <div class="device phone">
+      <div class="notch"></div>
+      <div class="device-body att-real">
+        <div class="app-head"><span class="logo sm">C<small>1992</small></span><b>Personal check-in</b></div>
+        <div class="emp-box"><b>Rami Khalil</b><br><span class="tiny">Barista · Morning shift 07:00–15:00</span><br><span class="pill-ok" id="attStatus">● Not checked in yet</span></div>
+        <div class="att-checks"><span>📍 At Caffeine 1992</span><span>📱 Registered phone</span></div>
+        <button class="btn block att-in" id="attIn">Check in</button>
+        <button class="btn block att-out" id="attOut" disabled>Check out</button>
+        <h4 class="mt">This month</h4>
+        <div class="att-stats"><div><b>22</b><span>days</span></div><div><b>171h</b><span>worked</span></div><div><b>2</b><span>late</span></div></div>
+        <p class="tiny center muted mt">Preview of the employee screen. Try the buttons.</p>
       </div>
     </div>
   </div>

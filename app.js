@@ -219,37 +219,9 @@
   });
   $("#menuView").addEventListener("change", e => { const k = e.target.dataset.price; if (k != null && +e.target.value > 0) { S.menu[menuCat].items[k].p = +e.target.value; save(); } });
 
-  /* ---------- attendance ---------- */
-  let pin = "";
-  $("#keypad").innerHTML = ["1", "2", "3", "4", "5", "6", "7", "8", "9", "⌫", "0", "OK"].map(k => `<button data-k="${k}" class="${k === "OK" ? "go" : ""}">${k}</button>`).join("");
-  const showPin = () => $("#pinDisp").textContent = [0, 1, 2, 3].map(i => i < pin.length ? "●" : "•").join(" ");
-  $("#keypad").addEventListener("click", e => {
-    const k = e.target.dataset.k; if (!k) return;
-    if (k === "⌫") pin = pin.slice(0, -1); else if (k === "OK") return punch(); else if (pin.length < 4) pin += k;
-    showPin(); if (pin.length === 4) setTimeout(punch, 150);
-  });
-  function punch() {
-    const s = S.staff.find(x => x.pin === pin); pin = ""; showPin();
-    if (!s) return toast($("#attToast"), "❌ Unknown PIN. Try 1111, 2222 or 3333.");
-    const today = new Date(); today.setHours(0, 0, 0, 0);
-    const mine = S.att.filter(a => a.n === s.n && a.t >= today.getTime());
-    const type = mine.length && mine[mine.length - 1].type === "in" ? "out" : "in";
-    const now = Date.now(); S.att.push({ n: s.n, type, t: now }); save(); renderAtt();
-    const [h, m] = s.start.split(":").map(Number); const st = new Date(); st.setHours(h, m, 0, 0);
-    const late = type === "in" && now - st.getTime() > 10 * 60e3 && now - st.getTime() < 8 * 3600e3;
-    let extra = "";
-    if (type === "out") { const lastIn = mine.filter(a => a.type === "in").pop(); if (lastIn) { const mins = Math.round((now - lastIn.t) / 60e3); extra = ` · ${Math.floor(mins / 60)}h ${mins % 60}m worked`; } }
-    toast($("#attToast"), `${type === "in" ? "👋 Good to see you" : "👋 See you tomorrow"}, <b>${s.n}</b>. Clocked <b>${type}</b> at ${new Date(now).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}${extra}${late ? ' <span class="late">· late</span>' : ""}`);
-  }
-  function renderAtt() {
-    const today = new Date(); today.setHours(0, 0, 0, 0);
-    const t = S.att.filter(a => a.t >= today.getTime());
-    const on = S.staff.filter(s => { const m = t.filter(a => a.n === s.n); return m.length && m[m.length - 1].type === "in"; });
-    $("#onShift").innerHTML = on.length ? on.map(s => `<span>● ${esc(s.n)}</span>`).join("") : '<span style="background:#f6efe4;color:var(--muted)">Nobody clocked in</span>';
-    $("#attLog").innerHTML = t.slice().reverse().map(a => `<div><span>${esc(a.n)} · clock ${a.type}</span><span>${new Date(a.t).toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}</span></div>`).join("") || '<div class="muted">No entries yet</div>';
-  }
-  const tick = () => $("#clock").textContent = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
-  tick(); setInterval(tick, 30e3);
+  /* ---------- attendance preview ---------- */
+  $("#attIn").onclick = () => { const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); $("#attStatus").textContent = "● Checked in at " + t; $("#attStatus").classList.add("on"); $("#attIn").disabled = true; $("#attOut").disabled = false; };
+  $("#attOut").onclick = () => { const t = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" }); $("#attStatus").textContent = "● Checked out at " + t + ". See you tomorrow!"; $("#attStatus").classList.remove("on"); $("#attOut").disabled = true; $("#attIn").disabled = false; };
 
   /* ---------- shop ---------- */
   const products = [["House Blend", "250g · chocolate, hazelnut", 14, "#4a2c1d"], ["Lebanese Coffee + Cardamom", "500g · the taste of home", 16, "#7a4a2e"], ["Ethiopia Yirgacheffe", "250g · floral, citrus", 19, "#8c5a3a"], ["Gift Box: 3 roasts", "3 × 250g + card", 45, "#2a1a12"]];
@@ -279,11 +251,11 @@
   /* ---------- timeline ---------- */
   const T = C.timeline;
   $("#timeline").innerHTML = [
-    ["Week 1", "Kick-off", "Logo, colours, photos, menu and rewards rules agreed. Domain and business emails set up."],
-    [`Week ${T.loyaltyLiveWeeks}`, "Loyalty live at the counter", "Cashier screen on your tablet, customers earn points by phone number from day one."],
-    [`Week ${T.websiteLiveWeeks}`, "Website, menu and rewards page live", "Google sign-in + WhatsApp linking, QR menu on tables, owner dashboard, Google Business Profile optimized."],
-    [`Week ${T.attendanceWeeks}`, "Staff attendance live", "PIN clock-in on the shop tablet, monthly hours report."],
-    [`Week ${T.shippingStoreWeeks}`, "International coffee shop live", "Products, card payments, shipping rates by country. (Partner plan)"],
+    ["Month 1 · Week 1", "Kick-off", "Logo, colours, photos, menu and rewards rules agreed. Domain and business emails set up."],
+    ["Month 1 · Week 2", "Loyalty live at the counter", "Cashier screen on your tablet, customers earn points by phone number from day one."],
+    ["Month 1 · Week 3", "Website, menu and rewards page live", "Google sign-in + WhatsApp linking, QR menu on tables, owner dashboard, Google Business Profile optimized."],
+    ["Month 1 · Week 4", "Staff attendance live", "Your team set up in my attendance system: phone check-in, shifts, monthly hours and payroll report. (Partner plan)"],
+    ["Month 2", "International coffee shop live", "Products, card payments, shipping rates by country. (Partner plan)"],
     ["Every month after", "Grow", "Menu updates, SEO/GEO work, campaigns to bring regulars back, new features, and a monthly report. (Partner plan)"]
   ].map(([w, b, p]) => `<div class="tl"><span class="when">${w}</span><br><b>${b}</b><p>${p}</p></div>`).join("");
 
@@ -342,7 +314,7 @@
       ["Monthly", money(P.retainerMonthly), `$0 to me, ~${cur}${P.oneTimeOwnerMonthlyEstimate} to others`],
       ["Website + menu", "✓", "✓"], ["Phone loyalty + Google/WhatsApp", "✓", "✓"], ["Owner dashboard", "✓", "✓"],
       ["Hosting, database, domain, emails", "Included", "Not included"],
-      ["Staff attendance", "✓", "—"], ["International shipping shop", "✓", "—"], ["SEO / GEO / Google Business", "Ongoing", "—"],
+      ["Staff attendance & payroll hours", "✓", "—"], ["International shipping shop", "✓", "—"], ["SEO / GEO / Google Business", "Ongoing", "—"],
       ["Menu updates & new features", "Unlimited reasonable requests", "Paid per hour"],
       ["Monthly report", "✓", "—"], ["Support", "Same-day, ongoing", `${P.oneTimeSupportDays} days bug fixes`],
       ["Who runs it", "Me, with you", "You (or someone you hire)"]
@@ -351,7 +323,7 @@
     const T = C.timeline;
     const terms = [
       ["Scope", `<p><b>Option A</b> covers everything listed in its card. <b>Option B</b> covers the website (up to 5 pages), the menu, the phone-number loyalty system with Google + WhatsApp linking, the owner dashboard and the customer rewards page. Anything not listed is quoted separately before any work starts.</p>`],
-      ["Timeline", `<ul><li>Loyalty live in ~${T.loyaltyLiveWeeks} weeks, full website in ~${T.websiteLiveWeeks} weeks from receiving content (logo, photos, menu, prices).</li><li>Option A only: attendance by week ${T.attendanceWeeks}, shipping shop by week ${T.shippingStoreWeeks}.</li><li>Delays in receiving content move the dates by the same amount.</li></ul>`],
+      ["Timeline", `<ul><li>Loyalty live in ~${T.loyaltyLiveWeeks} weeks, full website in ~${T.websiteLiveWeeks} weeks from receiving content (logo, photos, menu, prices).</li><li>Option A only: staff attendance live by the end of month 1, international shop live in month 2.</li><li>Delays in receiving content move the dates by the same amount.</li></ul>`],
       ["Payment schedule", `<ul><li><b>Option A:</b> ${money(P.retainerMonthly)} paid monthly in advance, starting on the kick-off date. No setup fee.</li><li><b>Option B:</b> 50% (${money(P.oneTimePrice / 2)}) to start, 50% (${money(P.oneTimePrice / 2)}) at launch, before handover.</li><li>Payment in USD, cash or bank transfer / Whish / OMT.</li></ul>`],
       ["Minimum term & cancellation (Option A)", `<ul><li>${P.retainerMinMonths}-month minimum, because the ${money(P.retainerSetupWaivedValue)} build is included at no setup cost.</li><li>After that, month to month. Cancel any time with 30 days' notice.</li><li>Cancelling before the minimum: either pay the remaining months, or pay the balance of the build value (${money(P.retainerSetupWaivedValue)} minus 1/${P.retainerMinMonths} for each month already paid) and take over the system.</li></ul>`],
       ["Ownership", `<ul><li>You always own your <b>customer data, domain, brand, content and Google Business Profile</b>, under either option.</li><li><b>Option B:</b> full code and accounts handed over on final payment.</li><li><b>Option A:</b> the system is licensed to you while the retainer is active. After the minimum term, if you leave, you get a full export of your data, and the code can be bought out for ${money(Math.round(P.retainerSetupWaivedValue / 2))}.</li></ul>`],
@@ -374,7 +346,7 @@
     else $("#finalCta").scrollIntoView({ behavior: "smooth" });
   });
 
-  function renderAll() { lookupCashier(); renderCustView(); renderDash(); renderMenu(); renderAtt(); renderShop(); renderProposal(); }
+  function renderAll() { lookupCashier(); renderCustView(); renderDash(); renderMenu(); renderShop(); renderProposal(); }
   renderAll();
   const start = parseInt(location.hash.slice(1)); go(isNaN(start) ? 0 : start);
 })();
