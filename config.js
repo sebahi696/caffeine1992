@@ -28,9 +28,9 @@ window.CONFIG = {
     retainerMonthly: 249,
     retainerMinMonths: 12,
     retainerSetup: 0,             // setup fee on Option A (build is included)
-    retainerSetupWaivedValue: 1500, // shown crossed-out as "normally"
+    retainerSetupWaivedValue: 1499, // shown crossed-out as "normally"
     // OPTION B — One-time build, handed over
-    oneTimePrice: 1500,
+    oneTimePrice: 1499,
     oneTimeSupportDays: 30,
     // Rough monthly costs the owner carries alone on Option B (shown for comparison)
     oneTimeOwnerMonthlyEstimate: "150–300",

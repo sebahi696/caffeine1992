@@ -287,18 +287,18 @@
     <div class="opt">
       <p class="eyebrow">Option B</p>
       <h3>One-time build</h3>
-      <p class="muted">I build the website and the loyalty system, hand it over, and you take it from there.</p>
+      <p class="muted">I build the website, the loyalty system and the international coffee shop, hand them over, and you take it from there.</p>
       <div class="price">${money(P.oneTimePrice)}<small> one time</small></div>
       <p class="small muted">${P.oneTimeSupportDays} days of bug fixes after launch</p>
       <ul>
         <li>Website + menu page</li>
         <li>Phone-number loyalty + Google/WhatsApp linking</li>
         <li>Owner dashboard + customer rewards page</li>
+        <li>International coffee shipping shop</li>
         <li>Handover of code, accounts and a short guide</li>
         <li class="no">Hosting, database, domain, emails (you arrange and pay)</li>
         <li class="no">Menu and content updates</li>
         <li class="no">Staff attendance</li>
-        <li class="no">International shipping shop</li>
         <li class="no">SEO / GEO / Google Business management</li>
         <li class="no">New features, reports, ongoing support</li>
       </ul>
@@ -311,7 +311,7 @@
       ["Monthly", money(P.retainerMonthly), `$0 to me, ~${cur}${P.oneTimeOwnerMonthlyEstimate} to others`],
       ["Website + menu", "✓", "✓"], ["Phone loyalty + Google/WhatsApp", "✓", "✓"], ["Owner dashboard", "✓", "✓"],
       ["Hosting, database, domain, emails", "Included", "Not included"],
-      ["Staff attendance & payroll hours", "✓", "—"], ["International shipping shop", "✓", "—"], ["SEO / GEO / Google Business", "Ongoing", "—"],
+      ["International shipping shop", "✓", "✓"], ["Staff attendance & payroll hours", "✓", "—"], ["SEO / GEO / Google Business", "Ongoing", "—"],
       ["Menu updates & new features", "Unlimited reasonable requests", "Paid per hour"],
       ["Monthly report", "✓", "—"], ["Support", "Same-day, ongoing", `${P.oneTimeSupportDays} days bug fixes`],
       ["Who runs it", "Me, with you", "You (or someone you hire)"]
@@ -319,13 +319,13 @@
     $("#compare").innerHTML = `<thead><tr>${rows[0].map(h => `<th>${h}</th>`).join("")}</tr></thead><tbody>${rows.slice(1).map(r => `<tr>${r.map((c, i) => i === 0 ? `<td><b>${c}</b></td>` : `<td>${c}</td>`).join("")}</tr>`).join("")}</tbody>`;
     const T = C.timeline;
     const terms = [
-      ["Scope", `<p><b>Option A</b> covers everything listed in its card. <b>Option B</b> covers the website (up to 5 pages), the menu, the phone-number loyalty system with Google + WhatsApp linking, the owner dashboard and the customer rewards page. Anything not listed is quoted separately before any work starts.</p>`],
-      ["Timeline", `<ul><li>Month 1: loyalty, website, menu and dashboard live, counted from receiving your content (logo, photos, menu, prices).</li><li>Option A only: staff attendance in month 1, international shop in month 2.</li><li>Delays in receiving content move the dates by the same amount.</li></ul>`],
-      ["Payment schedule", `<ul><li><b>Option A:</b> ${money(P.retainerMonthly)} paid monthly in advance, starting on the kick-off date. No setup fee.</li><li><b>Option B:</b> 50% (${money(P.oneTimePrice / 2)}) to start, 50% (${money(P.oneTimePrice / 2)}) at launch, before handover.</li><li>Payment in USD, cash or bank transfer / Whish / OMT.</li></ul>`],
+      ["Scope", `<p><b>Option A</b> covers everything listed in its card. <b>Option B</b> covers the website (up to 5 pages), the menu, the phone-number loyalty system with Google + WhatsApp linking, the owner dashboard, the customer rewards page and the international coffee shop (products, card payments, shipping rates by country). Anything not listed is quoted separately before any work starts.</p>`],
+      ["Timeline", `<ul><li>Month 1: loyalty, website, menu and dashboard live, counted from receiving your content (logo, photos, menu, prices).</li><li>International shop live in month 2 (both options). Staff attendance in month 1 (Option A only).</li><li>Delays in receiving content move the dates by the same amount.</li></ul>`],
+      ["Payment schedule", `<ul><li><b>Option A:</b> ${money(P.retainerMonthly)} paid monthly in advance, starting on the kick-off date. No setup fee.</li><li><b>Option B:</b> ${money(Math.ceil(P.oneTimePrice / 2))} to start, ${money(P.oneTimePrice - Math.ceil(P.oneTimePrice / 2))} at launch, before handover.</li><li>Payment in USD, cash or bank transfer / Whish / OMT.</li></ul>`],
       ["Minimum term & cancellation (Option A)", `<ul><li>${P.retainerMinMonths}-month minimum, because the ${money(P.retainerSetupWaivedValue)} build is included at no setup cost.</li><li>After that, month to month. Cancel any time with 30 days' notice.</li><li>Cancelling before the minimum: either pay the remaining months, or pay the balance of the build value (${money(P.retainerSetupWaivedValue)} minus 1/${P.retainerMinMonths} for each month already paid) and take over the system.</li></ul>`],
       ["Ownership", `<ul><li>You always own your <b>customer data, domain, brand, content and Google Business Profile</b>, under either option.</li><li><b>Option B:</b> full code and accounts handed over on final payment.</li><li><b>Option A:</b> the system is licensed to you while the retainer is active. After the minimum term, if you leave, you get a full export of your data, and the code can be bought out for ${money(Math.round(P.retainerSetupWaivedValue / 2))}.</li></ul>`],
       ["Support & response times", `<ul><li><b>Option A:</b> urgent issues (site or loyalty down) handled within 4 hours, 9am–9pm, 7 days. Normal requests and menu updates within 1 business day.</li><li><b>Option B:</b> bug fixes for ${P.oneTimeSupportDays} days after launch. After that, ${money(P.addonHourly)}/hour, on request.</li></ul>`],
-      ["Not included (third-party costs)", `<ul><li>WhatsApp Business API and SMS message fees (pay per message, usually a few cents each). Loyalty works fully without them.</li><li>Card payment gateway fees, courier and shipping costs, customs.</li><li>Paid ads budget (Google/Meta), professional photo or video shoots, printing (QR stands, cards).</li><li>Tablet or hardware for the counter.</li><li>Option B only: hosting, database, domain and email costs.</li></ul>`],
+      ["Not included (third-party costs)", `<ul><li>WhatsApp Business API and SMS message fees (pay per message, usually a few cents each). Loyalty works fully without them.</li><li>Card payment gateway fees, courier and shipping costs, customs.</li><li>Paid ads budget (Google/Meta), professional photo or video shoots, printing (QR stands, cards).</li><li>Tablet or hardware for the counter.</li><li>Option B only: hosting, database, domain and email costs, and running the shop (orders, stock, product updates).</li></ul>`],
       ["Fair use (Option A)", `<p>Unlimited reasonable small requests (menu changes, text, photos, small tweaks). Large new projects (for example a mobile app or a second brand) are quoted separately, with a partner discount.</p>`]
     ];
     $("#terms").innerHTML = `<h3 style="grid-column:1/-1;margin-bottom:0">Terms</h3>` + terms.map(([s, b], i) => `<details ${i < 2 ? "open" : ""}><summary>${s}</summary>${b}</details>`).join("") +
