@@ -296,3 +296,4 @@ select{width:100%;padding:10px;border-radius:10px;border:1px solid var(--line);b
 .att-stats span{font-size:.72rem;color:var(--muted)}
 a.btn{text-decoration:none;display:inline-block}
 .split>*{min-width:0}.slide{overflow-x:hidden}
+.m-item input{align-self:center;height:36px;flex:none}
